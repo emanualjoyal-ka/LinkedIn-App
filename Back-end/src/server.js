@@ -1,10 +1,14 @@
 import express from "express";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
+import AuthRouter from "./Router/AuthRouter.js"
+import cookieParser from "cookie-parser";
 
 
 const app=express();
 
+app.use(express.json());
+app.use(cookieParser());
 dotenv.config();
 
 
@@ -15,7 +19,7 @@ mongoose.connect(process.env.MONGO_URI).then(()=>{
 })
 
 
-
+app.use("/api/auth",AuthRouter);
 
 
 app.listen(process.env.PORT,()=>{
