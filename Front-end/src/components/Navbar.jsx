@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import DATA from "../../public/DATA.json"
 import Button from "./Button";
+import { useLogout } from "../controller/authController";
 
 const Navbar = () => {
   const [searchbar,setSearchBar]=useState(false);
@@ -20,6 +21,18 @@ const Navbar = () => {
     document.addEventListener("mousedown",handleProfileDivToggle);
     return ()=>document.removeEventListener("mousedown",handleProfileDivToggle);
   },[])
+
+  const logout=useLogout();
+
+  const handleClick=()=>{
+    try {
+      logout.mutate();
+      navigate("/")
+    } catch (error) {
+      console.error("logout failed",error);
+      
+    }
+  }
   
 
   return (
@@ -275,7 +288,7 @@ const Navbar = () => {
              <Button title="View profile" onClick={() => navigate("/profile")}/>
             </div>
             <hr className="mt-2 text-[#BBBBBB]"></hr>
-            <p onClick={()=>navigate("/")} className="text-[#BBBBBB] hover:underline cursor-pointer px-4 py-2">
+            <p onClick={handleClick} className="text-[#BBBBBB] hover:underline cursor-pointer px-4 py-2">
               Sign Out
             </p>
           </div>

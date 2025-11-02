@@ -1,21 +1,76 @@
 import { useNavigate } from "react-router-dom"
 import Textbox from "../components/Textbox";
 import { useState } from "react";
+import { useRegisterUser } from "../controller/authController";
+
 
 
 const Login = () => {
 
-    const [showEmail,setShowEmail]=useState(false)
+    
     const[email,setEmail]=useState("")
+    const [errorEmail,setErrorEmail]=useState("")
 
-    const [showPass,setShowPass]=useState(false)
+
     const[pass,setPass]=useState("")
+    const [errorPass,setErrorPass]=useState("")
 
     const [hidePass,setHidePass]=useState(false)
 
 
 
     const navigate=useNavigate();
+
+    const registerUser=useRegisterUser();
+
+    
+
+
+    const emailValidate= /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+    const pwdvalidate=/^.{6,}$/
+
+    const handleSubmit=(e)=>{
+        e.preventDefault();
+
+        if(email === ""){
+            setErrorEmail("Please enter your email address.")
+        }
+
+        if(!emailValidate.test(email) && !(email === "")){
+            setErrorEmail("please enter a valid email address.")
+        }
+
+        if(pass === ""){
+            setErrorPass("Please enter your password.")
+        }
+        if(!pwdvalidate.test(pass) && !(pass === "")){
+            setErrorPass("Password must be 6 characters or more")
+        }
+
+        const data={
+            email:email,
+            password:pass
+        }
+
+        registerUser.mutate(data,
+            {
+                onSuccess:()=>{
+                    console.log("registered successfully");
+                    navigate("/")
+                    
+                },
+                onError:(error)=>{
+                    console.log("unsuccesfull");
+                    
+                    
+                    
+                }
+            }
+            
+            
+        )
+
+    }
 
 
 
@@ -29,16 +84,18 @@ const Login = () => {
         </div>
         <p className="text-center pt-15  md:pt-3 pb-6 text-[24px] md:text-[30px]">Make the most of your professional life</p>
 <div  className="flex flex-col items-center h-full  gap-7">
-    <div className="bg-[#FFFFFF] flex flex-col justify-center gap-5  h-[50%] px-6 rounded-lg w-90">
+    <form onSubmit={handleSubmit} className="bg-[#FFFFFF] flex flex-col justify-center gap-5  h-[50%] px-6 rounded-lg w-90">
         
-<div>
-    <p>Email or phone number</p>
-         <input type="text" className="border px-3 w-full rounded cursor-pointer hover:bg-[#F4F2EE] h-8 hover:outline-1" />
-    </div>         
 <div className="relative">
+    <p>Email</p>
+         <input type="text" value={email} onChange={(e)=>{setEmail(e.target.value);setErrorEmail("")}} className="border px-3 w-full rounded cursor-pointer hover:bg-[#F4F2EE] h-8 hover:outline-1" />
+    <p className="text-red-600 text-[13px] absolute bottom-[-20px] ">{errorEmail}</p>
+    </div>         
+<div className="relative mb-3">
     <p>Password</p>
-         <input value={pass} onChange={(e)=>{setPass(e.target.value)}}  type={hidePass ? "password" : "text"} className="border w-full pl-4 pr-12 rounded cursor-pointer hover:bg-[#F4F2EE] h-8 hover:outline-1" />
+         <input value={pass} onChange={(e)=>{setPass(e.target.value);setErrorPass("")}}  type={hidePass ? "password" : "text"} className="border w-full pl-4 pr-12 rounded cursor-pointer hover:bg-[#F4F2EE] h-8 hover:outline-1" />
             <button onClick={()=>{setHidePass(!hidePass)}} className="absolute cursor-pointer top-7 right-2 text-[#0a66c2] font-semibold">{hidePass ? "Show" : "Hide"}</button>
+    <p className="text-red-600 text-[13px] absolute bottom-[-20px] ">{errorPass}</p>
     </div>         
 
 
@@ -46,10 +103,10 @@ const Login = () => {
 
 
         
-        <button onClick={()=>navigate("/home")} className="text-white bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]">Join</button>
+        <button type="submit" className="text-white bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]">Join</button>
     <p className="text-center flex items-center justify-center">Already on LinkdIn? <span onClick={()=>{navigate("/")}} className="text-[#0a66c2] hover:underline cursor-pointer rounded-full w-19 h-8 flex items-center justify-center  hover:bg-[#D0E8FF]">Sign in</span></p>
     
-    </div>
+    </form>
 </div>
     </div>
   )

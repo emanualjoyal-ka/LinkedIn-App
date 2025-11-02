@@ -1,21 +1,92 @@
 import { useNavigate } from "react-router-dom"
-import Textbox from "../components/Textbox";
 import { useState } from "react";
+import { useLoginUser } from "../controller/authController";
+
+
+
+
 
 
 const SignUp = () => {
 
     const [showEmail,setShowEmail]=useState(false)
     const[email,setEmail]=useState("")
+    const [errorEmail,setErrorEmail]=useState("")
 
     const [showPass,setShowPass]=useState(false)
     const[pass,setPass]=useState("")
+    const [errorPass,setErrorPass]=useState("")
 
     const [hidePass,setHidePass]=useState(false)
 
-
+    const emailValidate= /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+    const pwdvalidate=/^.{6,}$/
 
     const navigate=useNavigate();
+
+    const userlogin=useLoginUser();
+
+    const handleSubmit=(e)=>{
+        e.preventDefault();
+
+        if(email === ""){
+            setErrorEmail("Please enter an email address.")
+        }
+
+        if(!emailValidate.test(email) && !(email === "")){
+            setErrorEmail("Please enter a valid email.")
+        }
+        if(emailValidate.test(email)){
+            setErrorEmail("")
+        }
+
+        if(!(email === "") && emailValidate.test(email) && pass === "" ){
+            setErrorPass("Please enter a password")
+        }
+
+        if(!pwdvalidate.test(pass) && !(pass === "") ){
+            setErrorPass("The password you provided must have at least 6 characters.")
+        }
+
+        if(pwdvalidate.test(pass)){
+            setErrorPass("")
+        }
+
+       const loginData={
+        email:email,
+        password:pass
+       }
+        
+       userlogin.mutate(loginData,{
+        onSuccess:(data)=>{
+            console.log("login successfully",data);
+            navigate("/home")
+        },
+        onError:(error)=>{
+            console.log("Login failed");
+            console.log(error);
+            
+            const backendError=error.response?.data?.error;
+            if(backendError){
+                setErrorPass(backendError)
+            }
+           
+           
+            
+           
+           
+            
+        },
+        
+        
+        
+        
+       })
+       
+
+       
+
+    }
 
     
 
@@ -27,34 +98,36 @@ const SignUp = () => {
 </svg></span></p>
         </div>
 <div  className="flex flex-col items-center h-full mt-20 gap-7">
-    <div className="bg-[#FFFFFF] flex flex-col justify-center gap-5  h-[50%] md:shadow-[0_0_7px_0px_gray] px-6 rounded-lg w-90">
+    <form onSubmit={handleSubmit} className="bg-[#FFFFFF] flex flex-col justify-center gap-5  h-[50%] md:shadow-[0_0_7px_0px_gray] px-6 rounded-lg w-90">
         <p className="text-[30px] font-bold">Sign in</p>
 
 
          <label onFocus={()=>{setShowEmail(true)}} onBlur={()=>{if(email === ""){setShowEmail(false)}}}  >
-        <div className={`cursor-text border h-13 flex flex-col justify-center p-3 rounded-md w-full ${showEmail ? "border-[#0a66c2] border-2" : "border-[silver]"}`}>
-            <p className={` transition-all  duration-200 text-[silver] ${showEmail ? "text-[14px] text-black " : "text-[18px]"}`}>Email</p>
+        <div className={`cursor-text border h-13 flex flex-col justify-center p-3 rounded-md w-full focus:border-[#0a66c2] focus:border-2 ${errorEmail || errorPass.includes("Wrong") ? "border-red-600 border-2" : showEmail ? "border-[#0a66c2] border-2" : "border-[silver]"}`}>
+            <p className={` transition-all  duration-200 text-[silver] ${errorEmail || errorPass.includes("Wrong") ? "text-red-600" : showEmail ? "text-[14px] text-black " : "text-[18px]"}`}>Email</p>
             <input value={email} onChange={(e)=>{setEmail(e.target.value)}} type="text" className={`outline-none transition-all duration-300 text-[20px] ${!showEmail ? "h-0" : "h-8" } `}/>
             
         </div>
+        <p className="text-[14px] text-red-600">{errorEmail}</p>
         </label>
 
 
          <label onFocus={()=>{setShowPass(true)}} onBlur={()=>{if(pass === ""){setShowPass(false)}}}>
 
-        <div className={`cursor-text relative border  h-13 flex flex-col justify-center py-3 pl-3 pr-15 rounded-md w-full ${showPass ? "border-[#0a66c2] border-2" : "border-[silver]"}`}>
-            <p className={`transition-all duration-200 text-[silver] ${showPass ? "text-[14px] text-black " : "text-[18px]"}`}>Password</p>
+        <div className={`cursor-text relative border  h-13 flex flex-col justify-center py-3 pl-3 pr-15 rounded-md w-full ${errorPass ? "border-red-600 border-2" : showPass ? "border-[#0a66c2] border-2" : "border-[silver]"}`}>
+            <p className={`transition-all duration-200 text-[silver] ${errorPass ? "text-red-600" : showPass ? "text-[14px] text-black " : "text-[18px]"}`}>Password</p>
             <input  value={pass} onChange={(e)=>{setPass(e.target.value)}} type={hidePass ? "password" : "text"} className={`outline-none transition-all duration-300 text-[20px] ${!showPass ? "h-0" : "h-8" } `}/>
             <button onClick={()=>{setHidePass(!hidePass)}} className="transition-hover duration-200 font-semibold absolute text-[#0a66c2] right-1 hover:bg-[#D0E8FF] w-13 text-center rounded-full focus:border-2 focus:bg-[#D0E8FF] focus:border-[#0a66c2]">{hidePass ? "Show" : "Hide"} </button>
         </div>
+        <p className="text-[14px] text-red-600">{errorPass}</p>
          </label>
         
 
 
         
         <p onClick={()=>navigate("/forgotpass")} className="text-[#0a66c2] rounded-full w-35 h-8 text-center pt-1 hover:underline hover:bg-[#D0E8FF] cursor-pointer">Forgot password?</p>
-        <button onClick={()=>navigate("/home")} className="text-white bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]">Sign in</button>
-    </div>
+        <button type="submit" className="text-white bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]">Sign in</button>
+    </form>
     <p className="text-center flex items-center justify-center">New to LinkedIn? <span onClick={()=>{navigate("/login")}} className="text-[#0a66c2] hover:underline cursor-pointer rounded-full w-19 h-8 flex items-center justify-center  hover:bg-[#D0E8FF]">Join now</span></p>
 </div>
     </div>

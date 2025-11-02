@@ -56,13 +56,19 @@ export const UserLogin=async (req,res)=>{
 
         const UserExist=await User.findOne({email});
 
-        if(!UserExist){
-            return res.status(404).json({success:false,message:"User not found"});
+        if(!UserExist && !error){
+            return res.status(404).json({success:false,error:"Wrong email or password. Try again or create an acount."});
         }
 
+
+
         const pwdMatch=await bcrypt.compare(password,UserExist.password);
-        if(!pwdMatch){
-            return res.status(404).json({error:"Invalid password"});
+        
+        
+        
+
+        if(!pwdMatch && email === UserExist.email){
+            return res.status(404).json({success:false,error:"Wrong email or password. Try again or create an acount."})
         }
 
         await Session.updateMany({userId:UserExist._id},{valid:false});

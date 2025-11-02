@@ -12,7 +12,8 @@ app.use(express.json());
 app.use(cookieParser());
 dotenv.config();
 app.use(cors({
-    origin:process.env.URL
+    origin:process.env.DEV_FRONTEND_URL,
+    credentials:true
 }))
 
 
