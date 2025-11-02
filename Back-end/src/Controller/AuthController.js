@@ -191,19 +191,3 @@ export const RefreshToken=async (req,res)=>{
         res.status(500).json({error:"SERVER ERROR"})
     }
 }
-
-
-export const GetAllUsers=async (req,res)=>{
-    try {
-        const users=await User.find().select("-password");
-        if(!users || users.length === 0){
-            return res.status(404).json({success:false,error:"Users not found or No users"})
-        }
-
-        res.status(200).json({success:true,data:users})
-
-
-    } catch (error) {
-        res.status(500).json({error:"SERVER ERROR"})
-    }
-}

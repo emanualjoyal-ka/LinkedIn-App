@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import mongoose from "mongoose";
 import AuthRouter from "./Router/AuthRouter.js"
 import cookieParser from "cookie-parser";
+import cors from "cors";
 
 
 const app=express();
@@ -10,6 +11,9 @@ const app=express();
 app.use(express.json());
 app.use(cookieParser());
 dotenv.config();
+app.use(cors({
+    origin:process.env.URL
+}))
 
 
 mongoose.connect(process.env.MONGO_URI).then(()=>{
