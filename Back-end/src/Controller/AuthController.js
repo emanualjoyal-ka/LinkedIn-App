@@ -97,14 +97,14 @@ export const UserLogin=async (req,res)=>{
         res.cookie("accessToken",accessToken,{
             httpOnly:true,
             secure:process.env.NODE_ENV === "production",
-            samesite:process.env.NODE_ENV === "production" ? "none" : "strict",
+            sameSite:process.env.NODE_ENV === "production" ? "none" : "strict",
             maxAge:5*60*1000
         })
 
         res.cookie("refreshToken",refershToken,{
             httpOnly:true,
             secure:process.env.NODE_ENV === "production",
-            samesite:process.env.NODE_ENV === "production" ? "none" : "strict",
+            sameSite:process.env.NODE_ENV === "production" ? "none" : "strict",
             maxAge:7*24*60*60*1000
         })
 
@@ -122,7 +122,7 @@ export const UserLogin=async (req,res)=>{
 
 export const UserLogout=async (req,res)=>{
     try {
-        const refreshToken=req.cookie.refershToken;
+        const refreshToken=req.cookies.refreshToken;
 
         if(refreshToken){
             const session=await Session.findOne({refreshToken:refreshToken,valid:true});
@@ -136,15 +136,13 @@ export const UserLogout=async (req,res)=>{
         res.clearCookie("accessToken",{
             httpOnly:true,
             secure:process.env.NODE_ENV === "production",
-            samesite:process.env.NODE_ENV === "production" ? "none" : "strict",
-            maxAge:5*60*1000
+            sameSite:process.env.NODE_ENV === "production" ? "none" : "strict"
         })
         
         res.clearCookie("refreshToken",{
             httpOnly:true,
             secure:process.env.NODE_ENV === "production",
-            samesite:process.env.NODE_ENV === "production" ? "none" : "strict",
-            maxAge:5*60*1000
+            sameSite:process.env.NODE_ENV === "production" ? "none" : "strict"
         })
 
         res.json({success:true,message:"Logged out successfully"})
