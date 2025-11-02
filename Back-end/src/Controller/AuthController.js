@@ -97,14 +97,14 @@ export const UserLogin=async (req,res)=>{
         res.cookie("accessToken",accessToken,{
             httpOnly:true,
             secure:process.env.NODE_ENV === "production",
-            samesite:process.env.NODE_ENV === "production" ? "none" : "strict",
+            sameSite:process.env.NODE_ENV === "production" ? "none" : "strict",
             maxAge:5*60*1000
         })
 
         res.cookie("refreshToken",refershToken,{
             httpOnly:true,
             secure:process.env.NODE_ENV === "production",
-            samesite:process.env.NODE_ENV === "production" ? "none" : "strict",
+            sameSite:process.env.NODE_ENV === "production" ? "none" : "strict",
             maxAge:7*24*60*60*1000
         })
 
@@ -122,7 +122,7 @@ export const UserLogin=async (req,res)=>{
 
 export const UserLogout=async (req,res)=>{
     try {
-        const refreshToken=req.cookie.refershToken;
+        const refreshToken=req.cookies.refreshToken;
 
         if(refreshToken){
             const session=await Session.findOne({refreshToken:refreshToken,valid:true});
@@ -136,15 +136,13 @@ export const UserLogout=async (req,res)=>{
         res.clearCookie("accessToken",{
             httpOnly:true,
             secure:process.env.NODE_ENV === "production",
-            samesite:process.env.NODE_ENV === "production" ? "none" : "strict",
-            maxAge:5*60*1000
+            sameSite:process.env.NODE_ENV === "production" ? "none" : "strict"
         })
         
         res.clearCookie("refreshToken",{
             httpOnly:true,
             secure:process.env.NODE_ENV === "production",
-            samesite:process.env.NODE_ENV === "production" ? "none" : "strict",
-            maxAge:5*60*1000
+            sameSite:process.env.NODE_ENV === "production" ? "none" : "strict"
         })
 
         res.json({success:true,message:"Logged out successfully"})
@@ -188,6 +186,22 @@ export const RefreshToken=async (req,res)=>{
              res.json({success:true,accessToken:newAcessToken});
              
         })
+
+    } catch (error) {
+        res.status(500).json({error:"SERVER ERROR"})
+    }
+}
+
+
+export const GetAllUsers=async (req,res)=>{
+    try {
+        const users=await User.find().select("-password");
+        if(!users || users.length === 0){
+            return res.status(404).json({success:false,error:"Users not found or No users"})
+        }
+
+        res.status(200).json({success:true,data:users})
+
 
     } catch (error) {
         res.status(500).json({error:"SERVER ERROR"})
