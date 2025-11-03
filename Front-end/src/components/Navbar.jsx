@@ -46,7 +46,7 @@ const Navbar = () => {
         
         <div className="hidden lg:flex relative flex items-center">
           <img
-            src="src/assets/icons/search1.svg"
+            src="/search1.svg"
             className="absolute w-4 top-3 left-3"
           />
           <input
@@ -65,7 +65,7 @@ const Navbar = () => {
       <img 
       
        onClick={()=>{setSearchBar(!searchbar)}}
-            src="src/assets/icons/search1.svg"
+            src="/search1.svg"
             className="w-5 lg:hidden"
           />
            {searchbar && (
@@ -80,7 +80,7 @@ const Navbar = () => {
           <img 
       
        
-            src="src/assets/icons/search1.svg"
+            src="/search1.svg"
             className="w-5 absolute top-2 left-2 "
           />
             
@@ -243,7 +243,7 @@ const Navbar = () => {
         >
           <div className="h-7 ">
             <img
-              src="/src/assets/usericon.png"
+              src="/usericon.png"
               className="w-7 border rounded-full mt-3 lg:mt-0 transition-active duration-300 active:w-6"
             />
           </div>
@@ -274,7 +274,7 @@ const Navbar = () => {
               <div className="p-2"  >
                 <div className="flex gap-2">
                   <img
-                    src="/src/assets/usericon.png"
+                    src="/usericon.png"
                     className="w-13 h-13 border rounded-full"
                   />
                   <div>

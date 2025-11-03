@@ -41,7 +41,7 @@ const Messaging = () => {
               <p className='text-[18px]'>Messaging</p>
             <div className='relative h-full'>
               <input type="text" value={searchBar} onChange={(e)=>{setSearchBar(e.target.value)}} placeholder='Search messages' className='bg-[#EDF3F8] border-none hover:outline-3 focus:outline-3 h-full pl-7 pr-2 rounded active:bg-[#F4F2EE] active:outline-2'/>
-              <img src="src/assets/icons/search1.svg" className='absolute top-2.5 left-2'/>
+              <img src="/search1.svg" className='absolute top-2.5 left-2'/>
             </div>
             </div>
           <div>
@@ -74,7 +74,7 @@ const Messaging = () => {
               ) : (
                 <div className="h-full flex items-center justify-center text-center">
                   <div className="w-70 flex flex-col items-center">
-                    <img src="src\assets\NoResult.png"/>
+                    <img src="/NoResult.png"/>
                     <p className="font-semibold text-[24px]">We didn't find anything with "{searchBar}"</p>
                   <p>Search by recipient name, message content, or conversation name</p>
                   </div>

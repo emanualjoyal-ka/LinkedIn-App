@@ -175,7 +175,7 @@ const PostComponent = () => {
               <div className="px-3 py-2 flex flex-col gap-4">
                 <div className="flex items-center gap-3">
                   <img
-                    src="/src/assets/usericon.png"
+                    src="/usericon.png"
                     className="w-7 rounded-full border"
                   />
                   <div className="h-10 w-full rounded-full border border-[silver] flex">

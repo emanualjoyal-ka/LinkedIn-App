@@ -18,13 +18,13 @@ Im actively looking for entry-level opportunities where I can apply my skills, c
 
      <div className="bg-[#FFFFFF]  overflow-hidden border border-[silver] rounded-lg relative">
         <div className='h-[200px] min-w-200 cursor-pointer overflow-hidden'>
-        <img src="src\assets\Linkedincover.jpg" className=" h-full w-full object-cover object-center"/>
+        <img src="/Linkedincover.jpg" className=" h-full w-full object-cover object-center"/>
         
         
         </div>
 
         <div className="absolute bg-white bottom-58 cursor-pointer left-8 w-35 h-35 rounded-full  flex items-center justify-center">
-        <img src="src\assets\usericon.png" className="w-32 border rounded-full "/>
+        <img src="/usericon.png" className="w-32 border rounded-full "/>
         </div>
 
 

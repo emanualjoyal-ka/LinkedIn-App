@@ -9,7 +9,7 @@ const SideProfileView = () => {
       <div className="bg-[#FFFFFF] border border-[silver] flex flex-col justify-center gap-1  px-3 rounded-lg h-52 w-55  ">
         <img
           onClick={() => navigate("/profile")}
-          src="/src/assets/usericon.png"
+          src="/usericon.png"
           className="w-16 border rounded-full cursor-pointer"
         />
 

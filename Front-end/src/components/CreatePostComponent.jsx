@@ -8,7 +8,7 @@ const CreatePostComponent = () => {
       <div className="bg-[#FFFFFF] border border-[silver] flex flex-col gap-4 rounded-lg p-3 w-full md:w-[40%]">
         <div className="flex gap-3 flex justify-between ">
           <img
-            src="/src/assets/usericon.png"
+            src="/usericon.png"
             className="w-11 rounded-full border cursor-pointer"
             onClick={() => navigate("/profile")}
           />
