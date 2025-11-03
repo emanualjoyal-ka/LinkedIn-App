@@ -20,7 +20,7 @@ jobs:
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     env:
-      VITE_DEV_BACKEND_URL: ${{ vars.VITE_DEV_BACKEND_URL }}
+      VITE_DEV_BACKEND_URL: "https://linkedin-app-3dvi.onrender.com"
     
     steps:
     - uses: actions/checkout@v4
