@@ -63,7 +63,7 @@ const Login = () => {
     <div className="bg-[#FFFFFF] md:bg-[#F4F2EE] h-[100vh] overflow-hidden">
       {/* NOT COMPLETE */}
       <div className="pt-4 pl-3 ">
-        <p className="flex items-center grow-1 gap-0.5 text-[24px] md:text-[32px] text-[#0a66c2] font-bold">
+        <p className="flex items-center grow-1 gap-0.5 text-[24px] md:text-[32px] text-[#0a66c2] font-bold select-none">
           Linked
           <span className="w-6 md:w-8">
             <svg
@@ -112,7 +112,7 @@ const Login = () => {
                 setErrorPass("");
               }}
               type={hidePass ? "text" : "password"}
-              className="border w-full pl-4 pr-12 rounded cursor-pointer hover:bg-[#F4F2EE] h-8 hover:outline-1"
+              className="border w-full pl-3 pr-12 rounded cursor-pointer hover:bg-[#F4F2EE] h-8 hover:outline-1"
             />
             <button
               type="button"
@@ -130,7 +130,7 @@ const Login = () => {
 
           <button
             type="submit"
-            className="text-white bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]"
+            className="text-white font-semibold transtion-hover duration-200 bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]"
           >
             Join
           </button>
@@ -140,7 +140,7 @@ const Login = () => {
               onClick={() => {
                 navigate("/");
               }}
-              className="text-[#0a66c2] hover:underline cursor-pointer rounded-full w-19 h-8 flex items-center justify-center  hover:bg-[#D0E8FF]"
+              className="text-[#0a66c2] transtion-hover duration-200 hover:underline cursor-pointer rounded-full w-19 h-8 flex items-center justify-center  hover:bg-[#D0E8FF]"
             >
               Sign in
             </span>
