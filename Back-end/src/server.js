@@ -2,8 +2,10 @@ import express from "express";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import AuthRouter from "./Router/AuthRouter.js"
+import ForgotPassRouter from "./Router/ForgotPassRoute.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+
 
 
 const app=express();
@@ -25,6 +27,7 @@ mongoose.connect(process.env.MONGO_URI).then(()=>{
 
 
 app.use("/api/auth",AuthRouter);
+app.use("/api/forgot-password",ForgotPassRouter);
 
 
 app.listen(process.env.PORT,()=>{
