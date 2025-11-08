@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Router, Routes } from "react-router-dom";
 import Network from "./pages/Network";
 import HomePage from "./pages/HomePage";
 import Home from "./pages/Home";
@@ -9,6 +9,10 @@ import Profile from "./pages/Profile";
 import SignUp from "./pages/SignUp";
 import Login from "./pages/Login";
 import ForgotPage from "./pages/ForgotPage";
+import VerifyEmail from "./pages/VerifyEmail";
+import ResetPassword from "./pages/ResetPassword";
+import SuccessPage from "./pages/SuccessPage";
+
 
 function App() {
   return (
@@ -24,6 +28,9 @@ function App() {
       <Route path="/" element={<SignUp/>}/>
       <Route path="/login" element={<Login/>}/>
       <Route path="/forgotpass" element={<ForgotPage/>}/>
+      <Route path="/verify-otp" element={<VerifyEmail/>}/>
+      <Route path="/reset-password" element={<ResetPassword/>}/>
+      <Route path="/success" element={<SuccessPage/>}/>
     </Routes>
   );
 }

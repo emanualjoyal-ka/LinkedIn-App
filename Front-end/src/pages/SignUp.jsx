@@ -73,7 +73,7 @@ const SignUp = () => {
   return (
     <div className="bg-[#FFFFFF] h-[100vh] overflow-hidden">
       <div className="pt-7 flex px-7 md:px-13">
-        <p className="flex items-center gap-0.5 text-[26px] text-[#0a66c2] font-bold">
+        <p className="flex items-center gap-0.5 text-[26px] text-[#0a66c2] font-bold select-none">
           Linked
           <span className="w-7">
             <svg
@@ -196,13 +196,13 @@ const SignUp = () => {
 
           <p
             onClick={() => navigate("/forgotpass")}
-            className="text-[#0a66c2] rounded-full w-35 h-8 text-center pt-1 hover:underline hover:bg-[#D0E8FF] cursor-pointer"
+            className="text-[#0a66c2] transtion-all duration-200 rounded-full w-35 h-8 text-center pt-1 hover:underline hover:bg-[#D0E8FF] cursor-pointer"
           >
             Forgot password?
           </p>
           <button
             type="submit"
-            className="text-white bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]"
+            className="text-white font-semibold transtion-hover duration-200 bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]"
           >
             Sign in
           </button>
@@ -213,7 +213,7 @@ const SignUp = () => {
             onClick={() => {
               navigate("/login");
             }}
-            className="text-[#0a66c2] hover:underline cursor-pointer rounded-full w-19 h-8 flex items-center justify-center  hover:bg-[#D0E8FF]"
+            className="text-[#0a66c2] transtion-all duration-200 hover:underline cursor-pointer rounded-full w-19 h-8 flex items-center justify-center  hover:bg-[#D0E8FF]"
           >
             Join now
           </span>
