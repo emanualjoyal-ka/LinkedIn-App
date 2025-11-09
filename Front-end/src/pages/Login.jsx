@@ -80,7 +80,8 @@ const Login = () => {
           </span>
         </p>
       </div>
-      <p className="text-center pt-15  md:pt-3 pb-6 text-[24px] md:text-[30px]">
+      {/* check for padded for mobile view */}
+      <p className="text-center pt-15 px-4 md:pt-3 pb-6 text-[24px] md:text-[30px]">
         Make the most of your professional life
       </p>
       <div className="flex flex-col items-center h-full gap-7 mx-3">

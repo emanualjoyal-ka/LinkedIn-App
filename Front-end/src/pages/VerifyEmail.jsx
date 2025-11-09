@@ -1,11 +1,49 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { UseVerifyOtp } from "../controller/forgtpassController";
 
 const VerifyEmail = () => {
   //  const [showEmail,setShowEmail]=useState(false)
   const [otp, setOtp] = useState("");
+  const [error,setError]=useState("");
 
   const navigate = useNavigate();
+
+
+  const otpVerify=UseVerifyOtp();
+
+  const handleSubmit=(e)=>{
+    e.preventDefault();
+
+    const email=sessionStorage.getItem("resetEmail")
+
+    if(otp === ""){
+      setError("That's not the right code")
+    }
+
+    console.log(email);
+    
+
+    const data={
+      email:email,
+      otp:otp
+    }
+
+    otpVerify.mutate(data,{
+      onSuccess:()=>{
+          console.log("OTP Verified");
+          navigate("/reset-password")
+      },
+      onError:(error)=>{
+        console.log(error);
+      }
+    })
+
+
+
+  }
+
+
 
   return (
     <div className="bg-[#FFFFFF] h-[100vh] overflow-hidden">
@@ -28,7 +66,7 @@ const VerifyEmail = () => {
         </p>
       </div>
       <div className="flex flex-col items-center h-full mt-20 gap-7">
-        <div className="bg-[#FFFFFF] max-w-[430px]  flex flex-col justify-center gap-8 py-5 gap-5  h-[60%] md:shadow-[0_0_7px_0px_gray] px-6 rounded-lg">
+        <form onSubmit={handleSubmit} className="bg-[#FFFFFF] max-w-[430px]  flex flex-col justify-center gap-8 py-5 gap-5  h-[60%] md:shadow-[0_0_7px_0px_gray] px-6 rounded-lg">
           <p className="text-[30px] font-bold">Enter the 6-digit code</p>
           <div>
             <p>
@@ -48,22 +86,23 @@ const VerifyEmail = () => {
             onChange={(e)=>setOtp(e.target.value)}
               type="text"
               placeholder="6-digit code"
-              className="border text-[22px] focus:placeholder-transparent [letter-spacing:8px] placeholder:[letter-spacing:normal]  w-full h-13 rounded-md outline-none px-3 focus:border-[#0a66c2] focus:border-2 border-[silver]"
+              className={`border text-[22px] focus:placeholder-transparent [letter-spacing:8px] placeholder:[letter-spacing:normal]  w-full h-13 rounded-md outline-none px-3 focus:border-2  ${error ? "border-red-600 border-2" : "focus:border-2 focus:border-[#0a66c2] border-[silver]"}`}
             />
+            <p className="text-red-600">{error}</p>
             <p className="font-bold transtion-hover duration-200 text-[#0a66c2] mt-1  cursor-pointer hover:bg-[#D0E8FF] h-6 rounded-full w-28 text-center">
               Resend code
             </p>
           </div>
 
-          <button onClick={()=>navigate("/reset-password")} className="text-white font-semibold transtion-hover duration-200 bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]">
+          <button type="submit" className="text-white font-semibold transtion-hover duration-200 bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]">
             Submit
           </button>
-          <p className="text-[14px] rounded-full pt-1">
+          <p className="text-[14px] text-gray-500 rounded-full pt-1">
             If you don't see the email in your inbox, check your spam folder. If
             it's not there, the email address may not be confirmed, or it may
             not match an existing LinkedIn account.
           </p>
-        </div>
+        </form>
       </div>
     </div>
   );
