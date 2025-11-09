@@ -1,21 +1,62 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { UseResetPassword } from "../controller/forgtpassController";
 
 
 const ResetPassword = () => {
-  const [showEmail, setShowEmail] = useState(false);
-  const [email, setEmail] = useState("");
-  const [errorEmail, setErrorEmail] = useState("");
-
+  
   const [showPass, setShowPass] = useState(false);
   const [pass, setPass] = useState("");
   const [errorPass, setErrorPass] = useState("");
+  
+  const [showConfirmPass, setShowConfirmPass] = useState(false);
+  const [confirmPass, setConfirmPass] = useState("");
+  const [errorConfirmPass, setErrorConfirmPass] = useState("");
 
   const [hidePass, setHidePass] = useState(false);
 
   const navigate = useNavigate();
 
-  
+
+  const ResetPassword=UseResetPassword();
+
+  const handleSubmit=(e)=>{
+    e.preventDefault();
+
+    const email=sessionStorage.getItem("resetEmail");
+
+
+    if(pass.length > 0 && pass.length < 8 || pass === "" ){
+      setErrorPass("Too short")
+    }
+
+    if(pass !== confirmPass && pass.length > 0 && pass.length > 7 ){
+      setErrorConfirmPass("Passwords do no")
+    }
+
+    if(pass === confirmPass){
+      setErrorConfirmPass("")
+    }
+    
+    const data={
+      email:email,
+      newPassword:pass,
+      confirmPassword:confirmPass
+    }
+
+    ResetPassword.mutate(data,{
+      onSuccess:()=>{
+        navigate("/success");
+        console.log("Password changed");
+      },
+      onError:(error)=>{
+        console.log(error);
+        
+      }
+    })
+
+
+  }
 
 
   return (
@@ -40,11 +81,12 @@ const ResetPassword = () => {
       </div>
       <div className="flex flex-col items-center h-full mt-20 gap-7">
         <form
+        onSubmit={handleSubmit}
           className="bg-[#FFFFFF] flex flex-col justify-center  gap-10  h-[50%] md:shadow-[0_0_7px_0px_gray] px-6 rounded-lg max-w-[470px]"
         >
          <div>
              <p className="text-[25px] font-bold">Choose a new password</p>
-          <p>To secure your account, choose a strong password you haven't used before and is at least 8 characters long.</p>
+          <p className="text-gray-500">To secure your account, choose a strong password you haven't used before and is at least 8 characters long.</p>
          </div>
 
           <div>
@@ -82,6 +124,9 @@ const ResetPassword = () => {
                 value={pass}
                 onChange={(e) => {
                   setPass(e.target.value);
+                  if(pass.length > 6){
+                    setErrorPass("")
+                  }
                 }}
                 type={hidePass ? "text" : "password"}
                 className={`outline-none transition-all duration-300 text-[20px] ${
@@ -103,28 +148,28 @@ const ResetPassword = () => {
 
            <label
             onFocus={() => {
-              setShowEmail(true);
+              setShowConfirmPass(true);
             }}
             onBlur={() => {
-              if (email === "") {
-                setShowEmail(false);
+              if (confirmPass === "") {
+                setShowConfirmPass(false);
               }
             }}
           >
             <div
               className={`cursor-text border mt-6 h-13 flex flex-col justify-center p-3 rounded-md w-full focus:border-[#0a66c2] focus:border-2 ${
-                errorEmail || errorPass.includes("Wrong")
+                errorConfirmPass || errorPass.includes("Wrong")
                   ? "border-red-600 border-2"
-                  : showEmail
+                  : showConfirmPass
                   ? "border-[#0a66c2] border-2"
                   : "border-[silver]"
               }`}
             >
               <p
                 className={` transition-all  duration-200 text-[silver] ${
-                  errorEmail || errorPass.includes("Wrong")
+                  errorConfirmPass || errorPass.includes("Wrong")
                     ? "text-red-600"
-                    : showEmail
+                    : showConfirmPass
                     ? "text-[14px] text-black "
                     : "text-[18px]"
                 }`}
@@ -132,22 +177,22 @@ const ResetPassword = () => {
                 Retype new password
               </p>
               <input
-                value={email}
+                value={confirmPass}
                 onChange={(e) => {
-                  setEmail(e.target.value);
+                  setConfirmPass(e.target.value);
                 }}
                 type="password"
                 className={`outline-none transition-all duration-300 text-[20px] ${
-                  !showEmail ? "h-0" : "h-8"
+                  !showConfirmPass ? "h-0" : "h-8"
                 } `}
               />
             </div>
-            <p className="text-[14px] text-red-600">{errorEmail}</p>
+            <p className="text-[14px] text-red-600">{errorConfirmPass}</p>
           </label>
 
           </div>
           <button
-          onClick={()=>navigate("/success")}
+
             type="submit"
             className="text-white font-semibold transtion-hover duration-200 bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]"
           >

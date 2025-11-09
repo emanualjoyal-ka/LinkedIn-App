@@ -1,14 +1,45 @@
 import { useNavigate } from "react-router-dom"
-import Textbox from "../components/Textbox";
 import { useState } from "react";
+import { UseGetEmail } from "../controller/forgtpassController";
+
 
 
 const ForgotPage = () => {
 
     const [showEmail,setShowEmail]=useState(false)
     const[email,setEmail]=useState("")
+    const [error,setError]=useState("")
 
     const navigate=useNavigate();
+
+    const emailValidate = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+
+    const VerifyEmail=UseGetEmail();
+
+    const handleSubmit=(e)=>{
+        e.preventDefault();
+
+        if(email === ""){
+            setError("Please enter your email.")
+        }
+
+        if(!emailValidate.test(email) && email !== "" ){
+            setError("Wrong email, Please try again with alternate email.")
+        }
+
+        VerifyEmail.mutate(email,{
+            onSuccess:()=>{
+                console.log("Email verified");
+                sessionStorage.setItem("resetEmail",email);
+                navigate("/verify-otp");
+            },
+            onError:(error)=>{
+                console.log(error);
+                
+            }
+        });
+    }
 
     
 
@@ -20,23 +51,28 @@ const ForgotPage = () => {
 </svg></span></p>
         </div>
 <div  className="flex flex-col items-center h-full mt-20 gap-7">
-    <div className="bg-[#FFFFFF] max-w-[420px]  flex flex-col justify-center gap-5  h-[50%] md:shadow-[0_0_7px_0px_gray] px-6 rounded-lg">
+    <form onSubmit={handleSubmit} className="bg-[#FFFFFF] max-w-[420px]  flex flex-col justify-center gap-5  h-[50%] md:shadow-[0_0_7px_0px_gray] px-6 rounded-lg">
         <p className="text-[30px] font-bold">Forgot password</p>
 
 
          <label onFocus={()=>{setShowEmail(true)}} onBlur={()=>{if(email === ""){setShowEmail(false)}}}  >
-        <div className={`cursor-text border h-13 flex flex-col justify-center p-3 rounded-md w-full ${showEmail ? "border-[#0a66c2] border-2" : "border-[silver]"}`}>
-            <p className={` transition-all  duration-200 text-[silver] ${showEmail ? "text-[14px] text-black " : "text-[18px]"}`}>Email</p>
+        <div className={`cursor-text border h-13 flex flex-col justify-center p-3 rounded-md w-full ${error ? "border-red-600" : showEmail ? "border-[#0a66c2] border-2" : "border-[silver]"}`}>
+            <p className={` transition-all  duration-200 text-[silver] ${error ? "text-red-600" : showEmail ? "text-[14px] text-black " : "text-[18px]"}`}>Email</p>
             <input value={email} onChange={(e)=>{setEmail(e.target.value)}} type="text" className={`outline-none transition-all duration-300 text-[20px] ${!showEmail ? "h-0" : "h-8" } `}/>
             
         </div>
+
+        <p className="text-red-600">{error}</p>
         </label>
 
         
         <p className="text-[14px] rounded-full pt-1">We’ll send a verification code to this email or phone number if it matches an existing LinkedIn account.</p>
-        <button onClick={()=>navigate("/verify-otp")} className="font-semibold transtion-hover duration-200 text-white bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]">Next</button>
-        <p onClick={()=>navigate("/")} className="text-center cursor-pointer hover:underline">Back</p>
-    </div>
+        <button type="submit" className="font-semibold transtion-hover duration-200 text-white bg-[#0a66c2] py-3 rounded-full cursor-pointer w-full hover:bg-[#004182]">Next</button>
+        <div className="flex justify-center">
+        <p onClick={()=>navigate("/")} className="text-center py-1 transition-hover duration-200 text-gray-500 font-semibold hover:bg-gray-100 rounded-full w-14 cursor-pointer hover:underline">Back</p>
+
+        </div>
+    </form>
 </div>
     </div>
   )

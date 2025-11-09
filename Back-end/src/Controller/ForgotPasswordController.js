@@ -2,9 +2,17 @@ import { sendEmail } from "../middleware/NodeMailer.js";
 import OtpSchema from "../Schema/OtpSchema.js";
 import User from "../Schema/UserSchema.js";
 import bcrypt from "bcrypt";
+import { emailValidation, OtpValidation, resetPassValidation } from "../Validations/ResetPassValidation.js";
 
 export const SendOtp = async (req, res) => {
   try {
+
+    const {error}=emailValidation.validate(req.body);
+
+    if(error){
+      return res.status(404).json({message:error.details[0].message })
+    }
+
     const { email } = req.body;
 
     const UserExist = await User.findOne({ email });
@@ -13,7 +21,7 @@ export const SendOtp = async (req, res) => {
       return res.status(404).json({ error: "Email not found" });
     }
 
-    const OTP = Math.floor(1000 + Math.random() * 9000).toString();
+    const OTP = Math.floor(100000 + Math.random() * 900000).toString();
 
     await OtpSchema.deleteMany({ email });
 
@@ -35,18 +43,28 @@ export const SendOtp = async (req, res) => {
 
 export const VerifyOTP = async (req, res) => {
   try {
+
+
+    const {error}=OtpValidation.validate(req.body);
+
+    if(error){
+      return res.status(404).json({message:error.details[0].message})
+    }
+
     const { email, otp } = req.body;
 
-    const UserExist = await User.findOne({ email });
+    const UserExist = await OtpSchema.findOne({ email });
 
     if (!UserExist) {
       return res.status(404).json({ error: "User not found" });
     }
 
-    if (UserExist.resetOtp !== otp || UserExist.expiresIn < Date.now()) {
+    if (UserExist.resetOtp.toString() !== otp || UserExist.expiresIn < Date.now()) {
       await OtpSchema.deleteMany({ email });
       return res.status(404).json({ error: "Invalid or OTP expired" });
     }
+
+    await OtpSchema.deleteMany({email});
 
     res
       .status(200)
@@ -58,6 +76,13 @@ export const VerifyOTP = async (req, res) => {
 
 export const NewPassword = async (req, res) => {
   try {
+
+    const {error}=resetPassValidation.validate(req.body);
+
+    if(error){
+      return res.status(404).json({message:error.details[0].message})
+    }
+
     const { email, newPassword, confirmPassword } = req.body;
 
     const user = await User.findOne({ email });

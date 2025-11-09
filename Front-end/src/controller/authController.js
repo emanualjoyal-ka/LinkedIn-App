@@ -2,9 +2,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { axiosPrivate } from "../api/axios";
 import { API_ENDPOINTS } from "../constants/apiConstants";
 
-
-
-
 export const useRegisterUser=()=>{
     const queryClient=useQueryClient();
 
