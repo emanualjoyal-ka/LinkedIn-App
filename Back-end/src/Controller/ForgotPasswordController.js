@@ -1,4 +1,4 @@
-import { sendEmail } from "../middleware/NodeMailer.js";
+import { sendEmail } from "../middleware/SendEmail.js";
 import OtpSchema from "../Schema/OtpSchema.js";
 import User from "../Schema/UserSchema.js";
 import bcrypt from "bcrypt";
