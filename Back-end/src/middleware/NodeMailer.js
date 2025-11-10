@@ -3,16 +3,16 @@ import dotenv from "dotenv"
 dotenv.config();
 
 
-console.log("EMAIL_ID:", process.env.EMAIL_ID);
-console.log("EMAIL_PASS:", process.env.EMAIL_PASS ? "✅" : "❌");
+console.log("EMAIL_ID:", process.env.SMTP_EMAIL);
+console.log("EMAIL_PASS:", process.env.SMTP_KEY ? "✅" : "❌");
 
 const transporter =nodemailer.createTransport({
-      host: "smtp.gmail.com",
-  port: 465,
-  secure: true,
+      host: "smtp-relay.brevo.com",
+  port: 587,
+  secure: false,
     auth:{
-        user:process.env.EMAIL_ID,
-        pass:process.env.EMAIL_PASS
+        user:process.env.SMTP_EMAIL,
+        pass:process.env.SMTP_KEY
     }
 })
 
@@ -29,8 +29,11 @@ export const sendEmail=async (email,otp)=>{
         console.log("Email Sent Successfully" + info);
         
     } catch (error) {
+        console.log("EMAIL SEND ERROR;",error.message);
+        
         console.log(error);
-           throw error;
+
+           throw new Error("Email sending failed");
            
     }
 }
