@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import mongoose from "mongoose";
 import AuthRouter from "./Router/AuthRouter.js"
 import ForgotPassRouter from "./Router/ForgotPassRoute.js";
+import PostRouter from "./Router/PostRouter.js"
 import cookieParser from "cookie-parser";
 import cors from "cors";
 
@@ -28,8 +29,10 @@ mongoose.connect(process.env.MONGO_URI).then(()=>{
 
 app.use("/api/auth",AuthRouter);
 app.use("/api/forgot-password",ForgotPassRouter);
+app.use("/api/post",PostRouter);
+
 
 
 app.listen(process.env.PORT,()=>{
-    console.log(`✅ Server is running on https://localhost:${process.env.PORT}`);
+    console.log(`✅ Server is running on http://localhost:${process.env.PORT}`);
 })

@@ -165,6 +165,7 @@ export const UserLogout = async (req, res) => {
   }
 };
 
+//Not used yet,Should use
 export const RefreshToken = async (req, res) => {
   try {
     const { refershToken } = req.cookie;
