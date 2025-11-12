@@ -1,9 +1,9 @@
 import jwt from "jsonwebtoken";
-import Session from "../Schema/SessionSchema";
+import Session from "../Schema/SessionSchema.js";
 
 export const AuthMiddleware = async (req, res, next) => {
   try {
-    const token = req.cookie?.accessToken;
+    const token = req.cookies?.accessToken;
     if (!token) {
       return res.status(401).json({ message: "No token provided" });
     }
@@ -22,7 +22,7 @@ export const AuthMiddleware = async (req, res, next) => {
           .json({ success: false, message: "Session is no longer valid" });
       }
       req.user = {
-        id: decoded.id,
+        id: decoded.userId,
         email: decoded.email,
         jti: decoded.jti,
         exp: decoded.exp,
