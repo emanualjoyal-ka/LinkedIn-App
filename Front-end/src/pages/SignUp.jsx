@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useLoginUser } from "../controller/authController";
 
+
 const SignUp = () => {
   const [showEmail, setShowEmail] = useState(false);
   const [email, setEmail] = useState("");
@@ -56,7 +57,13 @@ const SignUp = () => {
     userlogin.mutate(loginData, {
       onSuccess: (data) => {
         console.log("login successfully", data);
-        navigate("/home");
+        
+        //gives time too store the cookies or else protected route runs before storing cookies
+        //and it will think as user not logged in and redirect to login page
+        // setTimeout(() => {
+          navigate("/home");
+        // }, 200);
+      
       },
       onError: (error) => {
         console.log("Login failed");
@@ -69,6 +76,10 @@ const SignUp = () => {
       },
     });
   };
+
+
+
+
 
   return (
     <div className="bg-[#FFFFFF] h-[100vh] overflow-hidden">

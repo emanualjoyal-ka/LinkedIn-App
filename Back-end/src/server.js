@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import AuthRouter from "./Router/AuthRouter.js"
 import ForgotPassRouter from "./Router/ForgotPassRoute.js";
 import PostRouter from "./Router/PostRouter.js"
+import UserRouter from "./Router/UserRouter.js"
 import cookieParser from "cookie-parser";
 import cors from "cors";
 
@@ -30,6 +31,7 @@ mongoose.connect(process.env.MONGO_URI).then(()=>{
 app.use("/api/auth",AuthRouter);
 app.use("/api/forgot-password",ForgotPassRouter);
 app.use("/api/post",PostRouter);
+app.use("/api/profile",UserRouter);
 
 
 

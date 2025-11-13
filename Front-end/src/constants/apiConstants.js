@@ -6,5 +6,7 @@ export const API_ENDPOINTS={
     LOGOUT:"/api/auth/logout",
     FORGOT_PASS:"/api/forgot-password/email",
     VERIFY_OTP:"/api/forgot-password/verifyotp",
-    RESET_PASS:"/api/forgot-password/new-password"
+    RESET_PASS:"/api/forgot-password/new-password",
+    CREATE_POST:"/api/post/",
+    GET_ALL_POST:"/api/post/"
 }
