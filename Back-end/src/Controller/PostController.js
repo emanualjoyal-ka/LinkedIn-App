@@ -171,6 +171,11 @@ export const DeletePost = async (req, res) => {
       return res.status(404).json({ success: false, error: "Post not found" });
     }
 
+
+    if(post.userId.toString() !== id){
+      return res.status(403).json({errro:"Unauthorized user, can't delete this post"})
+    }
+
     if (post.imageId) {
       await cloudinary.uploader.destroy(post.imageId);
     }

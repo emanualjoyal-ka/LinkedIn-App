@@ -12,12 +12,19 @@ import ForgotPage from "./pages/ForgotPage";
 import VerifyEmail from "./pages/VerifyEmail";
 import ResetPassword from "./pages/ResetPassword";
 import SuccessPage from "./pages/SuccessPage";
+// import { ProtectedRoute } from "./ProtectedRoute/ProtectedRoute";
 
 
 function App() {
   return (
     <Routes>
-      <Route element={<HomePage />}>
+      
+      {/* Protected routes */}
+      <Route element={
+       
+        <HomePage />
+       
+      }>
         <Route path="/home" element={<Home />} />
         <Route path="/network" element={<Network />} />
         <Route path="/jobs" element={<Jobs />} />
@@ -25,12 +32,15 @@ function App() {
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
+
+
       <Route path="/" element={<SignUp/>}/>
       <Route path="/login" element={<Login/>}/>
       <Route path="/forgotpass" element={<ForgotPage/>}/>
       <Route path="/verify-otp" element={<VerifyEmail/>}/>
       <Route path="/reset-password" element={<ResetPassword/>}/>
       <Route path="/success" element={<SuccessPage/>}/>
+    
     </Routes>
   );
 }
