@@ -1,31 +1,28 @@
-import DATA from "../../public/DATA.json"
 import Button from "../components/Button"
 import ReadMoreText from "../components/Extra/ReadMoreText"
+import { useGetLoggedUser } from "../controller/authController"
 
 const Profile = () => {
 
-  const text=`Im NAME , a final year  student with a strong passion for technology, especially in the field of full-stack web development. I enjoy building practical and user-friendly applications that solve real-world problems.
-I have hands-on experience with front-end technologies like HTML, CSS, JavaScript, React along with back-end frameworks such as Node.js and Express.js. Ive also worked with MongoDB for database management.
-Im also learning additional programming languages and frameworks in my free time, constantly exploring new technologies to improve my skills. I'm currently focused on strengthening my knowledge in areas like C++ and React native.
-Im actively looking for entry-level opportunities where I can apply my skills, contribute to meaningful projects, and continue growing as a developer.
- Lets connect!`
-
+const {data,isLoading,isError}=useGetLoggedUser();
+  
 
   return (
-     <div className="md:ml-7 flex  justify-center pt-16 md:pt-20 px-2 pb-2 ">
+     <div className="md:ml-7 flex justify-center pt-16 md:pt-20 px-2 pb-2 ">
      
-     <div className="flex flex-col gap-2">
+ <div className="flex flex-col gap-2">
 
-     <div className="bg-[#FFFFFF]  overflow-hidden border border-[silver] rounded-lg relative">
+    
+       <div className="bg-[#FFFFFF]  overflow-hidden border border-[silver] rounded-lg relative">
         <div className='h-[200px] min-w-200 cursor-pointer overflow-hidden'>
-        <img src="/Linkedincover.jpg" className=" h-full w-full object-cover object-center"/>
+        <img src={data.coverImage.imageUrl} className=" h-full w-full object-cover object-center"/>
         
         
+        <div className="absolute top-[110px] left-8 bg-white  cursor-pointer w-35 h-35 rounded-full  flex items-center justify-center">
+        <img src={data.profileImage.imageUrl} className="w-32 h-32 rounded-full "/>
+        </div>
         </div>
 
-        <div className="absolute bg-white bottom-58 cursor-pointer left-8 w-35 h-35 rounded-full  flex items-center justify-center">
-        <img src="/usericon.png" className="w-32 border rounded-full "/>
-        </div>
 
 
 
@@ -41,9 +38,9 @@ Im actively looking for entry-level opportunities where I can apply my skills, c
         <div className='px-8 pt- pb-5'>
           <div className="flex justify-between mb-4">
             <div className="w-[70%] ">
-              <p className="font-semibold text-[24px]">{DATA[0].name}</p>
-              <p className="text-[18px]">{DATA[0].des}</p>
-              <p className="text-[14px] pt-1">Kochi, Kerala, India • <span className="font-bold text-[#0A66C2] cursor-pointer hover:underline">Contact info</span> </p>
+              <p className="font-semibold text-[24px]">{data.userName}</p>
+              <p className="text-[18px]">{data.status}</p>
+              <p className="text-[14px] pt-1">{data.userPlace} • <span className="font-bold text-[#0A66C2] cursor-pointer hover:underline">Contact info</span> </p>
               <span className="text-[#0A66C2] font-semibold cursor-pointer hover:underline">30 connections</span>
             </div>
 
@@ -55,6 +52,7 @@ Im actively looking for entry-level opportunities where I can apply my skills, c
           <Button title="Add profile section" py="2"/>
         </div>
       </div>
+    
 
 
 
@@ -69,7 +67,7 @@ Im actively looking for entry-level opportunities where I can apply my skills, c
               </div>
             </button>
       </div>
-     <ReadMoreText text={text} maxlength={250}/>
+     <ReadMoreText text={data.about} maxlength={250}/>
     </div>
 
 
@@ -130,7 +128,8 @@ Im actively looking for entry-level opportunities where I can apply my skills, c
     </div>
 
 
-    <div className="bg-[#FFFFFF] border border-[silver] rounded-lg p-8">
+    {data && (
+      <div className="bg-[#FFFFFF] border border-[silver] rounded-lg p-8">
       <div className="flex justify-between items-center">
         <p className="font-semibold text-[18px]">Education</p>
         <div className="flex gap-3">
@@ -159,10 +158,23 @@ Im actively looking for entry-level opportunities where I can apply my skills, c
             </button>
         </div>
       </div>
+
+      {data.education.map((e)=>(
+        <div>
+          <p className="font-semibold text-[18px]">{e.collegeName}</p>
+          <p>{e.course}</p>
+          <p className="text-gray-500 text-[14px]">2022 - {e.endYear}</p>
+        </div>
+      ))}
+
+
+
+
     </div>
+    )}
 
 
-    <div className="bg-[#FFFFFF] border border-[silver] rounded-lg p-8">
+    <div className="bg-[#FFFFFF]  border border-[silver] rounded-lg p-8">
       <div className="flex justify-between items-center">
         <p className="font-semibold text-[18px]">Licenses & certifications</p>
         <div className="flex gap-3">
@@ -194,8 +206,8 @@ Im actively looking for entry-level opportunities where I can apply my skills, c
     </div>
 
 
-    <div className="bg-[#FFFFFF] border border-[silver] rounded-lg p-8">
-      <div className="flex justify-between items-center">
+    <div className="bg-[#FFFFFF] overflow-hidden border border-[silver] rounded-lg">
+      <div className="flex justify-between items-center px-8 pt-8">
         <p className="font-semibold text-[18px]">Skills</p>
         <div className="flex gap-3">
           <button className="cursor-pointer transistion-hover duration-300 hover:bg-gray-100 rounded-full h-10 w-10 flex items-center justify-center">
@@ -223,6 +235,32 @@ Im actively looking for entry-level opportunities where I can apply my skills, c
             </button>
         </div>
       </div>
+      {data.skills.map((s)=>(
+        <div className="px-8 font-semibold">
+          <p className="my-3">{s}</p>
+          <hr className="text-[silver]"></hr>
+        </div>
+      ))}
+      <hr className="text-[silver]"></hr>
+      <div className="flex items-center gap-2 justify-center p-2 font-semibold cursor-pointer hover:bg-gray-200 transition-hover duration-200">
+        <p>{`Show all ${data.skills.length} skills`}</p>
+        <div className="w-4">
+          <svg className="w-full h-full" viewBox="0 -6.5 38 38" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    
+    <title>right-arrow</title>
+    <desc>Created with Sketch.</desc>
+    <g id="icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="ui-gambling-website-lined-icnos-casinoshunter" transform="translate(-1511.000000, -158.000000)" fill="#1C1C1F" fill-rule="nonzero">
+            <g id="1" transform="translate(1350.000000, 120.000000)">
+                <path d="M187.812138,38.5802109 L198.325224,49.0042713 L198.41312,49.0858421 C198.764883,49.4346574 198.96954,49.8946897 199,50.4382227 L198.998248,50.6209428 C198.97273,51.0514917 198.80819,51.4628128 198.48394,51.8313977 L198.36126,51.9580208 L187.812138,62.4197891 C187.031988,63.1934036 185.770571,63.1934036 184.990421,62.4197891 C184.205605,61.6415481 184.205605,60.3762573 184.990358,59.5980789 L192.274264,52.3739093 L162.99947,52.3746291 C161.897068,52.3746291 161,51.4850764 161,50.3835318 C161,49.2819872 161.897068,48.3924345 162.999445,48.3924345 L192.039203,48.3917152 L184.990421,41.4019837 C184.205605,40.6237427 184.205605,39.3584519 184.990421,38.5802109 C185.770571,37.8065964 187.031988,37.8065964 187.812138,38.5802109 Z" id="right-arrow">
+
+</path>
+            </g>
+        </g>
+    </g>
+</svg>
+        </div>
+      </div>
     </div>
 
 
@@ -231,6 +269,7 @@ Im actively looking for entry-level opportunities where I can apply my skills, c
 
 
      </div>
+     
 
       
 

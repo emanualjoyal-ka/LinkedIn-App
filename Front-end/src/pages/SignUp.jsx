@@ -1,9 +1,19 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useLoginUser } from "../controller/authController";
+import { useAuth } from "../context/AuthContext";
+import { useEffect } from "react";
+import axios from "axios";
+import { API_BASE_URL } from "../constants/apiConstants";
 
 
 const SignUp = () => {
+
+  useEffect(() => {
+    axios.get(`${API_BASE_URL}/api/health`).catch((err) => {
+      console.log("Backend ping failed:", err.message);
+    });
+  }, []);
+
   const [showEmail, setShowEmail] = useState(false);
   const [email, setEmail] = useState("");
   const [errorEmail, setErrorEmail] = useState("");
@@ -19,9 +29,9 @@ const SignUp = () => {
 
   const navigate = useNavigate();
 
-  const userlogin = useLoginUser();
+  const {login}=useAuth();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (email === "") {
@@ -54,27 +64,18 @@ const SignUp = () => {
       password: pass,
     };
 
-    userlogin.mutate(loginData, {
-      onSuccess: (data) => {
-        console.log("login successfully", data);
-        
-        //gives time too store the cookies or else protected route runs before storing cookies
-        //and it will think as user not logged in and redirect to login page
-        // setTimeout(() => {
-          navigate("/home");
-        // }, 200);
-      
-      },
-      onError: (error) => {
-        console.log("Login failed");
+    try {
+      await login(loginData);
+      navigate("/home");
+    } catch (error) {
+      console.log("Login failed");
         console.log(error);
 
         const backendError = error.response?.data?.error;
         if (backendError) {
           setErrorPass(backendError);
         }
-      },
-    });
+    }
   };
 
 
@@ -229,6 +230,7 @@ const SignUp = () => {
             Join now
           </span>
         </p>
+        <p>NOTE : Backend is hosted on Render free tier, so first sign in may take 30–60 seconds.</p>
       </div>
     </div>
   );

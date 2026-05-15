@@ -1,5 +1,5 @@
 import cloudinary from "../middleware/cloudinaryConfig/Cloudinary.js";
-import PostSchema from "../Schema/PostSchema.js";
+import Post from "../Schema/PostSchema.js";
 
 //create a post
 export const CreatePost = async (req, res) => {
@@ -27,7 +27,7 @@ export const CreatePost = async (req, res) => {
       imgUrl = result.secure_url;
       imgId = result.public_id;
     }
-    const post = await PostSchema.create({
+    const post = await Post.create({
       userId: userId,
       description: description,
       imageUrl: imgUrl,
@@ -45,7 +45,7 @@ export const Likes = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const post = await PostSchema.findById(id);
+    const post = await Post.findById(id);
 
     if (!post) {
       return res.status(404).json({ success: false, error: "Post not found" });
@@ -97,7 +97,7 @@ export const Comments=async (req,res)=>{
             return res.status(400).json({error:"Comment is required"})
         }
 
-        const post =await PostSchema.findById(id);
+        const post =await Post.findById(id);
         if(!post){
             return res.status(404).json({success:false,error:"Post not found"})
         }
@@ -125,7 +125,7 @@ export const Comments=async (req,res)=>{
 //get all posts
 export const GetAllPosts = async (req, res) => {
   try {
-    const posts = await PostSchema.find({});
+    const posts = await Post.find({}).sort({createdAt:-1}).populate("userId","userName profileImage status").populate("comments.userId", "userName profileImage");
 
     if (!posts || posts.length === 0) {
       return res
@@ -146,7 +146,7 @@ export const GetPostById = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const post = await PostSchema.findById(id);
+    const post = await Post.findById(id);
 
     if (!post) {
       return res.status(404).json({ success: false, error: "No post found" });
@@ -165,7 +165,7 @@ export const DeletePost = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const post = await PostSchema.findById(id);
+    const post = await Post.findById(id);
 
     if (!post) {
       return res.status(404).json({ success: false, error: "Post not found" });
@@ -180,7 +180,7 @@ export const DeletePost = async (req, res) => {
       await cloudinary.uploader.destroy(post.imageId);
     }
 
-    await PostSchema.findByIdAndDelete(id);
+    await Post.findByIdAndDelete(id);
 
     res
       .status(200)

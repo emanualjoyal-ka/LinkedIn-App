@@ -1,25 +1,28 @@
 import { useNavigate } from "react-router-dom";
+import { useGetLoggedUser } from "../controller/authController";
 
-const CreatePostComponent = () => {
+const CreatePostComponent = ({setPost}) => {
   const navigate = useNavigate();
+
+  const {data,isLoading,isError}=useGetLoggedUser();
 
   return (
     <>
-      <div className="bg-[#FFFFFF] border border-[silver] flex flex-col gap-4 rounded-lg p-3 w-full md:w-[40%]">
+     {data && (
+       <div className="bg-[#FFFFFF] border border-[silver] flex flex-col gap-4 rounded-lg p-3 w-full md:w-[40%]">
         <div className="flex gap-3 flex justify-between ">
           <img
-            src="/usericon.png"
-            className="w-11 rounded-full border cursor-pointer"
+            src={data.profileImage.imageUrl}
+            className="w-11 h-11 rounded-full cursor-pointer"
             onClick={() => navigate("/profile")}
           />
-          <input
-            type="text"
-            placeholder="Start a post"
-            className="border border-[silver] placeholder:text-black rounded-full px-3 w-full hover:bg-[#F3F3F3] outline-none"
-          />
+          <div onClick={()=>setPost(true)} className="border cursor-pointer flex items-center border-[silver] rounded-full px-3 w-full hover:bg-[#F3F3F3] ">
+            <p className="pl-2">Start a post</p>
+          </div>
         </div>
 
         <div className="flex items-center justify-around">
+          <label htmlFor="video-input">
           <div className="h-13 hover:bg-[#F3F3F3] lg:w-25 flex items-center gap-1 lg:gap-3 flex items-center justify-center rounded-lg cursor-pointer">
             <div className="w-7 text-[#5F9B41]">
               <svg
@@ -36,9 +39,12 @@ const CreatePostComponent = () => {
                 />
               </svg>
             </div>
-
+            <input id="video-input" accept="video/*" type="file" className="hidden"/>
             <p>Video</p>
           </div>
+           </label>
+
+
           <label htmlFor="image-input">
             <div className="h-13 hover:bg-[#F3F3F3] lg:w-25 flex items-center gap-1 lg:gap-3  flex items-center justify-center rounded-lg cursor-pointer">
               <div className="w-7 text-[#378FE9]">
@@ -49,7 +55,7 @@ const CreatePostComponent = () => {
                   xmlns="http://www.w3.org/2000/svg"
                   xmlns:xlink="http://www.w3.org/1999/xlink"
                 >
-                  <title>image_picture [#971]</title>
+                  
                   <desc>Created with Sketch.</desc>
                   <defs></defs>
                   <g
@@ -126,6 +132,7 @@ const CreatePostComponent = () => {
           </div>
         </div>
       </div>
+     )}
     </>
   );
 };
