@@ -1,6 +1,14 @@
 import jwt from "jsonwebtoken";
 import Session from "../Schema/SessionSchema.js";
 
+
+const cookieOptions=()=>({
+    httpOnly:true,
+    secure:process.env.NODE_ENV === "production",
+    sameSite:process.env.NODE_ENV === "production" ? "none" : "strict",
+    path:"/"
+})
+
 export const AuthMiddleware = async (req, res, next) => {
   try {
     const token = req.cookies?.accessToken;
@@ -17,6 +25,8 @@ export const AuthMiddleware = async (req, res, next) => {
       });
 
       if (!session) {
+        res.clearCookie("accessToken", cookieOptions());
+      res.clearCookie("refreshToken", cookieOptions());
         return res
           .status(403)
           .json({ success: false, message: "Session is no longer valid" });
@@ -29,7 +39,7 @@ export const AuthMiddleware = async (req, res, next) => {
         iat: decoded.iat,
       };
 
-      req.session = session;
+      res.session = session;
 
       next();
     });

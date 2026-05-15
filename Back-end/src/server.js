@@ -32,7 +32,9 @@ app.use("/api/auth",AuthRouter);
 app.use("/api/forgot-password",ForgotPassRouter);
 app.use("/api/post",PostRouter);
 app.use("/api/profile",UserRouter);
-
+app.use("/api/health",(_,res)=>{
+    res.json({status:"ok"})
+})
 
 
 app.listen(process.env.PORT,()=>{

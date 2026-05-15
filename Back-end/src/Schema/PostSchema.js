@@ -14,7 +14,7 @@ const PostSchema=new mongoose.Schema({
     },
     imageUrl:{
         type:String,
-        required:true
+    
     },
     likes:[
         {
@@ -40,6 +40,9 @@ const PostSchema=new mongoose.Schema({
         }
     ]
 
+},
+{
+    timestamps:true
 })
 
 

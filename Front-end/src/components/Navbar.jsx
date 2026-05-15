@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import DATA from "../../public/DATA.json"
 import Button from "./Button";
-import { useLogout } from "../controller/authController";
+import { useGetLoggedUser } from "../controller/authController";
+import { useAuth } from "../context/AuthContext";
 
 const Navbar = () => {
   const [searchbar,setSearchBar]=useState(false);
@@ -22,18 +22,20 @@ const Navbar = () => {
     return ()=>document.removeEventListener("mousedown",handleProfileDivToggle);
   },[])
 
-  const logout=useLogout();
-
-  const handleClick=()=>{
-    try {
-      logout.mutate();
-      navigate("/")
-    } catch (error) {
-      console.error("logout failed",error);
-      
-    }
-  }
   
+  const {logout}=useAuth();
+  const handleLogout = async () => {
+        try {
+          await logout(); 
+          navigate("/")
+          
+        } catch (error) {
+          console.log(error);
+        }
+      };
+
+  
+  const {data,isLoading,isError}=useGetLoggedUser();
 
   return (
     <div
@@ -236,15 +238,16 @@ const Navbar = () => {
           )}
         </NavLink>
 
-        <div
+        {data && (
+          <div
           
           className={`flex cursor-pointer flex flex-col items-center  pb-1 w-7 h-13 ${!searchbar ? "relative" : ""}`}
           onClick={() => setShow(!show)}
         >
           <div className="h-7 ">
             <img
-              src="/usericon.png"
-              className="w-7 border rounded-full mt-3 lg:mt-0 transition-active duration-300 active:w-6"
+              src={data.profileImage.imageUrl}
+              className="w-7 h-7 rounded-full mt-3 lg:mt-0 transition-active duration-300 active:w-6"
             />
           </div>
 
@@ -274,12 +277,12 @@ const Navbar = () => {
               <div className="p-2"  >
                 <div className="flex gap-2">
                   <img
-                    src="/usericon.png"
-                    className="w-13 h-13 border rounded-full"
+                    src={data.profileImage.imageUrl}
+                    className="w-13 h-13 rounded-full"
                   />
                   <div>
-                    <p className="font-semibold">{DATA[0].name}</p>
-                    <p className="text-[14px]">{DATA[0].des}</p>
+                    <p className="font-semibold">{data.userName}</p>
+                    <p className="text-[14px]">{data.status}</p>
                   </div>
                 </div>
               </div>
@@ -288,11 +291,12 @@ const Navbar = () => {
              <Button title="View profile" onClick={() => navigate("/profile")}/>
             </div>
             <hr className="mt-2 text-[#BBBBBB]"></hr>
-            <p onClick={handleClick} className="text-[#BBBBBB] hover:underline cursor-pointer px-4 py-2">
+            <p onClick={handleLogout} className="text-[#BBBBBB] hover:underline cursor-pointer px-4 py-2">
               Sign Out
             </p>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

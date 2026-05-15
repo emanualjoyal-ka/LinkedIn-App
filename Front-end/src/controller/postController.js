@@ -3,7 +3,7 @@ import { axiosPrivate } from "../api/axios";
 import { API_ENDPOINTS } from "../constants/apiConstants";
 
 
-//need to create front end pop up for posting
+//create post
 export const useCreatePost=()=>{
     const queryClient=useQueryClient();
 
@@ -16,7 +16,7 @@ export const useCreatePost=()=>{
                     data,
                     {
                         withCredentials:true,
-                        headers:{"Content-Type" : "application/json"}
+                        headers:{"Content-Type" : "multipart/form-data"}
                     },
                     
                 );
@@ -53,3 +53,4 @@ export const useGetAllPosts=()=>{
         }
     })
 }
+

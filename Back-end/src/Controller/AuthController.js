@@ -8,6 +8,8 @@ import Session from "../Schema/SessionSchema.js";
 import { v4 as uuidv4 } from "uuid";
 import jwt from "jsonwebtoken";
 
+
+//User register
 export const UserRegister = async (req, res) => {
   try {
     const { error } = RegisterValidation.validate(req.body);
@@ -41,6 +43,8 @@ export const UserRegister = async (req, res) => {
   }
 };
 
+
+//Login
 export const UserLogin = async (req, res) => {
   try {
     const { error } = LoginValidation.validate(req.body);
@@ -51,7 +55,7 @@ export const UserLogin = async (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      return res.status(404).json({ error: "email and passwor required" });
+      return res.status(404).json({ error: "email and password are required" });
     }
 
     const UserExist = await User.findOne({ email });
@@ -104,7 +108,7 @@ export const UserLogin = async (req, res) => {
     );
 
     await Session.updateOne(
-      { userId: UserExist._id },
+      { userId: UserExist._id, tokenId: tokenId },
       { refreshToken: refershToken }
     );
 
@@ -123,6 +127,7 @@ export const UserLogin = async (req, res) => {
     });
 
     res.json({
+      success: true,
       email: UserExist.email,
       accessToken: accessToken,
       message: "Login successfully",
@@ -132,6 +137,8 @@ export const UserLogin = async (req, res) => {
   }
 };
 
+
+//Logout
 export const UserLogout = async (req, res) => {
   try {
     const refreshToken = req.cookies.refreshToken;
@@ -142,7 +149,8 @@ export const UserLogout = async (req, res) => {
         valid: true,
       });
       if (session) {
-        (session.refreshToken = ""), (session.valid = false);
+        session.refreshToken = ""; 
+        session.valid = false;
         await session.save();
       }
     }
@@ -161,15 +169,26 @@ export const UserLogout = async (req, res) => {
 
     res.json({ success: true, message: "Logged out successfully" });
   } catch (error) {
-    res.status(500).json({ erro: "SERVER ERROR" });
+    res.status(500).json({ error: "SERVER ERROR" });
   }
 };
 
 
+//Refresh token 
 export const RefreshToken = async (req, res) => {
   try {
-    const { refershToken } = req.cookies;
+    const  refershToken  = req.cookies.refershToken;
     if (!refershToken) {
+       res.clearCookie("accessToken",{
+                httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+            });
+      res.clearCookie("refreshToken", {
+        httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+      });
       return res
         .status(401)
         .json({ success: false, message: "Refresh token not found" });
@@ -181,6 +200,16 @@ export const RefreshToken = async (req, res) => {
     });
 
     if (!session) {
+       res.clearCookie("accessToken",{
+                httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+            });
+      res.clearCookie("refreshToken", {
+        httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+      });
       return res
         .status(403)
         .json({ success: false, message: "Expired session, Login again" });
@@ -188,6 +217,16 @@ export const RefreshToken = async (req, res) => {
 
     jwt.verify(refershToken, process.env.REFRESH_TOKEN, (err, decode) => {
       if (err) {
+        res.clearCookie("accessToken",{
+                httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+            });
+      res.clearCookie("refreshToken", {
+        httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+      });
         return res
           .status(403)
           .json({ success: false, message: "Expired refresh token" });
@@ -209,13 +248,24 @@ export const RefreshToken = async (req, res) => {
       res.json({ success: true, accessToken: newAcessToken });
     });
   } catch (error) {
+     res.clearCookie("accessToken",{
+                httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+            });
+      res.clearCookie("refreshToken", {
+        httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+      });
     res.status(500).json({ error: "SERVER ERROR" });
   }
 };
 
+//Get all users
 export const GetAllUsers = async (req, res) => {
   try {
-    const user = await User.find({});
+    const user = await User.find().select("-password").sort({createdAt:-1});
 
     if (!user || user.length === 0) {
       return res
@@ -226,5 +276,40 @@ export const GetAllUsers = async (req, res) => {
     res.status(200).json({ success: true, data: user });
   } catch (error) {
     res.status(500).json({ error: "SERVER ERROR" });
+  }
+};
+
+//Get Logged in user details
+export const GetUser=async (req,res)=>{
+  try {
+    const userId=req.user.id;
+
+    const user=await User.findById(userId);
+
+    if(!user){
+      return res.status(404).json({success:false,error:"User not found"})
+    }
+
+    res.status(200).json({success:true,data:user})
+
+  } catch (error) {
+    res.status(500).json({error:"SERVER ERROR"})
+  }
+}
+
+export const getCurrentUser = async (req, res) => {
+  try {
+    if (!req.user) {
+      return res.status(401).json({ message: "Not authenticated" });
+    }
+
+    const user = req.user;
+
+    res.status(200).json({
+      email: user.email,
+      userName: user.userName,
+    });
+  } catch (error) {
+    res.status(401).json({ message: "Not authenticated" });
   }
 };

@@ -1,15 +1,22 @@
+import { useState } from "react";
 import CreatePostComponent from "../components/CreatePostComponent";
 import PostComponent from "../components/PostComponent";
 import SideProfileView from "../components/SideProfileView";
+import PostPopUp from "../components/PostPopUp";
 
 const Home = () => {
+
+  
+  const [post,setPost]=useState(false);
+
   return (
-    <div className="flex justify-center pt-16 md:pt-20 ">
+    <div className="flex justify-center pt-16 md:pt-20">
       <SideProfileView />
 
       <div className="flex flex-col items-center w-full">
-        
-        <CreatePostComponent />
+        <PostPopUp post={post} setPost={setPost}/>
+        <CreatePostComponent setPost={setPost} />
+
         <div className="w-[100%] pl-2 lg:pl-0 md:w-[40%] flex items-center gap-3 cursor-pointer ">
           <div className="h-[1px] w-full bg-[silver]"></div>
 

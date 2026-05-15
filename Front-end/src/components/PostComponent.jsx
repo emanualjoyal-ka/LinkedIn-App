@@ -1,50 +1,56 @@
 import { useState } from "react";
-import DATA from "../../public/DATA.json";
+import { useGetAllPosts } from "../controller/postController";
 
 const PostComponent = () => {
-  const [posts, setPost] = useState(DATA);
+  // const [posts, setPost] = useState(DATA);
 
-  const toggleLike = (id) => {
-    setPost((prev) => {
-      return prev.map((prevPosts) => {
-        return prevPosts.id === id
-          ? { ...prevPosts, like: !prevPosts.like }
-          : prevPosts;
-      });
-    });
-  };
+  // const toggleLike = (id) => {
+  //   setPost((prev) => {
+  //     return prev.map((prevPosts) => {
+  //       return prevPosts.id === id
+  //         ? { ...prevPosts, like: !prevPosts.like }
+  //         : prevPosts;
+  //     });
+  //   });
+  // };
 
-  const toggleComment = (id) => {
-    setPost((prev) => {
-      return prev.map((prevPost) => {
-        return prevPost.id === id
-          ? { ...prevPost, comment: !prevPost.comment }
-          : prevPost;
-      });
-    });
-  };
+  // const toggleComment = (id) => {
+  //   setPost((prev) => {
+  //     return prev.map((prevPost) => {
+  //       return prevPost.id === id
+  //         ? { ...prevPost, comment: !prevPost.comment }
+  //         : prevPost;
+  //     });
+  //   });
+  // };
+  
+
+  const {data:allPosts,isLoading,isError}=useGetAllPosts();
+
+  if (isLoading) return <p>Loading...</p>;
+  if (isError) return <p>Error loading posts</p>;
 
   return (
     <>
       <div className="flex flex-col gap-4 w-[40%] pb-2 pt-2 md:pt-0 w-full md:w-[40%]">
-        {posts.map((post) => (
+        {allPosts ? (allPosts ?? []).map((post) => (
           <div
-            key={post.id}
-            className="bg-[#FFFFFF] border border-[silver] flex flex-col gap-2 rounded-lg w-full"
+            key={post._id}
+            className="bg-[#FFFFFF] overflow-hidden border border-[silver] flex flex-col gap-2 rounded-lg w-full"
           >
             <div className="p-2 flex gap-3">
-              <img src={post.image} className="rounded-full w-14 h-14" />
+              <img src={post?.userId?.profileImage?.imageUrl} className="rounded-full w-14 h-14" />
               <div className="leading-[20px]">
-                <p className="font-bold">{post.name}</p>
-                <p className="text-[12px]">{post.status}</p>
-                <p className="text-[12px]">{post.date}</p>
+                <p className="font-bold">{post?.userId?.userName}</p>
+                <p className="text-[12px]">{post?.userId?.status}</p>
+                <p className="text-[12px]"> {new Date(post.createdAt).toLocaleString()}</p>
               </div>
             </div>
-            <div className="p-2 text-[14px]">{post.des}</div>
-            <img src={post.image} />
+            <p className="p-2 text-[14px]  break-words whitespace-pre-wrap">{post.description}</p>
+            <img src={post.imageUrl} />
             <div className="p-2 flex justify-around">
               <div
-                onClick={() => toggleLike(post.id)}
+                // onClick={() => toggleLike(post.id)}
                 className="flex gap-2 rounded-md h-10 items-center w-35 cursor-pointer hover:bg-[#F3F3F3] justify-center"
               >
                 <div className="w-6">
@@ -104,9 +110,9 @@ const PostComponent = () => {
                 <p>Likes</p>
               </div>
               <div
-                onClick={() => {
-                  toggleComment(post.id);
-                }}
+                // onClick={() => {
+                //   toggleComment(post.id);
+                // }}
                 className="flex gap-2 rounded-md h-10 items-center w-35 cursor-pointer hover:bg-[#F3F3F3] justify-center"
               >
                 <div className="w-6">
@@ -171,7 +177,7 @@ const PostComponent = () => {
               </div>
             </div>
 
-            {!post.comment && (
+            {/* {!post.comment && (
               <div className="px-3 py-2 flex flex-col gap-4">
                 <div className="flex items-center gap-3">
                   <img
@@ -275,9 +281,9 @@ const PostComponent = () => {
                   ))}
                 </div>
               </div>
-            )}
+            )} */}
           </div>
-        ))}
+        )): "No posts available"}
       </div>
     </>
   );

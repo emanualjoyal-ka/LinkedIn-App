@@ -49,6 +49,10 @@ export const Education=async (req,res)=>{
             return res.status(404).json({error:"User not found"})
         }
 
+        if(!collegeName || !course || !startYear){
+          return res.status(403).json({success:false,error:"All field are required"})
+        }
+
        const educationData={
         collegeName,
         course,
